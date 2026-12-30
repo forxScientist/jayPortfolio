@@ -55,6 +55,19 @@ h2::after{content:"";display:block;width:72px;height:2px;margin-top:8px;backgrou
 @keyframes current{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.cursor,h2::after{animation:none}article:hover{transform:none}}
 @media (max-width:760px){#circuit{opacity:.25}}
+/* Portfolio layout */
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:transparent;border-color:var(--accent);color:var(--accent)}
+.about{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.about>div:last-child{flex:1 1 280px;min-width:0}
+.about p{margin-top:0;max-width:60ch}
+.avatar{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;font:700 2rem "Space Grotesk",sans-serif;color:var(--accent);background:var(--card);border:2px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 40%,transparent)}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0}
+.facts dt{color:var(--muted);font-size:.85rem}
+.facts dd{margin:0;font-weight:600}
+.art{width:100%;height:auto;margin-bottom:12px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;background:var(--bg);border-radius:6px}
+summary{cursor:pointer;color:var(--accent);margin:8px 0}
+article ul{margin:0;padding-left:20px}
 </style>
 </head>
 <body>
@@ -62,6 +75,7 @@ h2::after{content:"";display:block;width:72px;height:2px;margin-top:8px;backgrou
   <nav class="wrap">
     <a href="#home" class="brand">JMA</a>
     <div class="links">
+      <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
@@ -76,7 +90,22 @@ h2::after{content:"";display:block;width:72px;height:2px;margin-top:8px;backgrou
     <h1>Jayver Manuel Arco</h1>
     <p class="role"><span id="role">Software and data developer</span><span class="cursor" aria-hidden="true"></span></p>
     <p class="lead">I work with Java, Python and R to build back-end services, automate repetitive work and turn data into clear findings.</p>
-    <a class="btn" href="#projects">View projects</a>
+    <div class="actions"><a class="btn" href="#projects">View projects</a><a class="btn ghost" href="#contact">Contact me</a></div>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <div class="about">
+      <div class="avatar" aria-hidden="true">JMA</div>
+      <div>
+        <p>I am Jayver Manuel Arco, from the BS Computer Science program of the University of Southeastern Philippines, majoring in Data Science. I use Java, Python and R to solve problems with software and data.</p>
+        <dl class="facts">
+          <div><dt>Major</dt><dd>Data Science</dd></div>
+          <div><dt>School</dt><dd>USeP, Davao City</dd></div>
+          <div><dt>Languages</dt><dd>Java, Python, R</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
   <section id="skills">
@@ -99,9 +128,30 @@ h2::after{content:"";display:block;width:72px;height:2px;margin-top:8px;backgrou
       <button type="button" data-filter="r" aria-pressed="false">R</button>
     </div>
     <div class="grid">
-      <article data-lang="java"><p class="tag">Java</p><h3>Library management system</h3><p>A REST API that tracks books, members and due dates for a small library.</p><p class="tools">Spring Boot, database, unit tests</p></article>
-      <article data-lang="python"><p class="tag">Python</p><h3>Expense report generator</h3><p>A script that cleans messy CSV files, categorizes spending and writes a summary.</p><p class="tools">pandas, automation, error handling</p></article>
-      <article data-lang="r"><p class="tag">R</p><h3>Sales trend dashboard</h3><p>An interactive dashboard showing which products sell and when, with a simple forecast.</p><p class="tools">Shiny, ggplot2, forecasting</p></article>
+      <article data-lang="java">
+        <svg class="art" viewBox="0 0 240 100" aria-hidden="true"><path d="M30 20h50v60H30zM95 30h50v50H95zM160 15h50v65h-50zM20 85h200"/><path d="M40 34h30M105 44h30M170 29h30"/></svg>
+        <p class="tag">Java</p><h3>Library management system</h3>
+        <p><strong>Problem:</strong> A small library tracks loans by hand.</p>
+        <p><strong>Solution:</strong> A REST API for books, members and due dates.</p>
+        <details><summary>Key features</summary><ul><li>Add and search books</li><li>Borrow and return tracking</li><li>Overdue list</li><li>Unit tests</li></ul></details>
+        <p class="tools">Spring Boot, database, JUnit</p>
+      </article>
+      <article data-lang="python">
+        <svg class="art" viewBox="0 0 240 100" aria-hidden="true"><path d="M40 12h60l15 15v61H40zM55 40h45M55 55h45M55 70h30M130 50h30m-10-10 10 10-10 10"/><circle cx="195" cy="50" r="28"/><path d="M195 22v28h28"/></svg>
+        <p class="tag">Python</p><h3>Expense report generator</h3>
+        <p><strong>Problem:</strong> Monthly expenses sit in messy CSV files.</p>
+        <p><strong>Solution:</strong> A script that cleans, categorizes and summarizes them.</p>
+        <details><summary>Key features</summary><ul><li>CSV cleaning</li><li>Spending categories</li><li>Monthly summary report</li><li>Clear error messages</li></ul></details>
+        <p class="tools">pandas, automation</p>
+      </article>
+      <article data-lang="r">
+        <svg class="art" viewBox="0 0 240 100" aria-hidden="true"><path d="M25 10v78h190M45 88V62M75 88V50M105 88V58M135 88V36M165 88V42M45 52l30-14 30 6 30-24 30 6 40-18"/></svg>
+        <p class="tag">R</p><h3>Sales trend dashboard</h3>
+        <p><strong>Problem:</strong> A shop owner cannot see which products sell, and when.</p>
+        <p><strong>Solution:</strong> An interactive dashboard with charts and a simple forecast.</p>
+        <details><summary>Key features</summary><ul><li>Sales by product and month</li><li>Interactive filters</li><li>Trend forecast</li><li>Plain-language findings</li></ul></details>
+        <p class="tools">Shiny, ggplot2, forecasting</p>
+      </article>
     </div>
   </section>
 
