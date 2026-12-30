@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jayver Manuel Arco</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Single column, card grid for skills and projects */
+:root{--bg:#f6f8fb;--card:#fff;--fg:#17202e;--muted:#566275;--line:#d8dfea;--accent:#1f5fd1;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141d;--card:#171e2a;--fg:#e8edf5;--muted:#9aa7bb;--line:#2a3446;--accent:#7aa7ff;--on:#0f141d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141d;--card:#171e2a;--fg:#e8edf5;--muted:#9aa7bb;--line:#2a3446;--accent:#7aa7ff;--on:#0f141d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7vw,4rem);margin:0}
+h2{font-size:1.6rem;margin:0 0 16px}
+h3{margin:0 0 6px;font-size:1.15rem}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-block:10px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.brand{font-weight:700;text-decoration:none;color:var(--fg)}
+.links a{text-decoration:none;color:var(--muted)}
+section{padding-block:40px;border-bottom:1px solid var(--line)}
+.hero{padding-block:72px}
+.role{font-size:1.3rem;color:var(--accent);margin:8px 0}
+.lead{max-width:58ch;color:var(--muted)}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:6px 14px}
+.btn{display:inline-block;background:var(--accent);border-color:var(--accent);color:var(--on);text-decoration:none}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+article p{margin:6px 0}
+.tools,.note,footer{color:var(--muted);font-size:.9rem}
+.tag{color:var(--accent);font-weight:600;font-size:.85rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.email{display:flex;flex-wrap:wrap;gap:12px;align-items:center;overflow-wrap:anywhere}
+footer{padding-block:24px}
+[hidden]{display:none!important}
+/* Electronic effects */
+.hero{position:relative;isolation:isolate}
+#circuit{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cursor{display:inline-block;width:.55ch;height:1.1em;margin-left:4px;vertical-align:text-bottom;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+article,.btn,button{transition:box-shadow .2s,border-color .2s,transform .2s}
+article:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 0 0 1px var(--accent),0 0 24px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn:hover,button:hover{box-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
+h2::after{content:"";display:block;width:72px;height:2px;margin-top:8px;background:linear-gradient(90deg,transparent,var(--accent),transparent) 0 0/200% 100%;animation:current 1.8s linear infinite}
+@keyframes current{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.cursor,h2::after{animation:none}article:hover{transform:none}}
+@media (max-width:760px){#circuit{opacity:.25}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap">
+    <a href="#home" class="brand">JMA</a>
+    <div class="links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button type="button" id="theme">Theme</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="home" class="hero">
+    <canvas id="circuit" aria-hidden="true"></canvas>
+    <h1>Jayver Manuel Arco</h1>
+    <p class="role"><span id="role">Software and data developer</span><span class="cursor" aria-hidden="true"></span></p>
+    <p class="lead">I work with Java, Python and R to build back-end services, automate repetitive work and turn data into clear findings.</p>
+    <a class="btn" href="#projects">View projects</a>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <article><h3>Java</h3><p>Back-end and object-oriented applications</p><p class="tools">Spring Boot, JUnit, Maven</p></article>
+      <article><h3>Python</h3><p>Automation, data processing and APIs</p><p class="tools">pandas, scikit-learn, Flask</p></article>
+      <article><h3>R</h3><p>Statistics and visualization</p><p class="tools">tidyverse, ggplot2, Shiny</p></article>
+    </div>
+    <p class="tools">Also: SQL, Git, GitHub</p>
+  </section>
+
+  <section id="projects">
+    <h2>Sample projects</h2>
+    <p class="note">These are examples. Build them or replace them with your own work before sharing.</p>
+    <div class="filters" role="group" aria-label="Filter projects by language">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="java" aria-pressed="false">Java</button>
+      <button type="button" data-filter="python" aria-pressed="false">Python</button>
+      <button type="button" data-filter="r" aria-pressed="false">R</button>
+    </div>
+    <div class="grid">
+      <article data-lang="java"><p class="tag">Java</p><h3>Library management system</h3><p>A REST API that tracks books, members and due dates for a small library.</p><p class="tools">Spring Boot, database, unit tests</p></article>
+      <article data-lang="python"><p class="tag">Python</p><h3>Expense report generator</h3><p>A script that cleans messy CSV files, categorizes spending and writes a summary.</p><p class="tools">pandas, automation, error handling</p></article>
+      <article data-lang="r"><p class="tag">R</p><h3>Sales trend dashboard</h3><p>An interactive dashboard showing which products sell and when, with a simple forecast.</p><p class="tools">Shiny, ggplot2, forecasting</p></article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <h3>BS Computer Science, major in Data Science</h3>
+    <p>University of Southeastern Philippines (USeP), Davao City · 2026</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me about roles or projects.</p>
+    <p class="email"><a id="mail" href="mailto:jayverarco456@gmail.com">jayverarco456@gmail.com</a>
+    <button type="button" id="copy">Copy email</button></p>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+
+<footer class="wrap">© <span id="year">2026</span> Jayver Manuel Arco</footer>
+<script>
+const root = document.documentElement;
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+
+document.getElementById('theme').addEventListener('click', () => {
+  const dark = root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  save('theme', root.dataset.theme);
+});
+
+const buttons = document.querySelectorAll('[data-filter]');
+buttons.forEach(button => button.addEventListener('click', () => {
+  const choice = button.dataset.filter;
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+  document.querySelectorAll('[data-lang]').forEach(card => {
+    card.hidden = choice !== 'all' && card.dataset.lang !== choice;
+  });
+}));
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const mail = document.getElementById('mail');
+  const status = document.getElementById('status');
+  try {
+    await navigator.clipboard.writeText(mail.textContent);
+    status.textContent = 'Email copied.';
+  } catch (e) {
+    getSelection().selectAllChildren(mail);
+    status.textContent = 'Press Ctrl+C or long-press to copy the selected email.';
+  }
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Electronic effects
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Typing effect
+const role = document.getElementById('role');
+const roles = ['Software and data developer', 'Data science major', 'Java · Python · R'];
+if (!still) {
+  let r = 0, n = roles[0].length, step = -1;
+  const type = () => {
+    n += step;
+    role.textContent = roles[r].slice(0, n) || '\u200b';
+    let wait = step > 0 ? 70 : 35;
+    if (n === 0) { step = 1; r = (r + 1) % roles.length; }
+    else if (n === roles[r].length) { step = -1; wait = 1800; }
+    setTimeout(type, wait);
+  };
+  setTimeout(type, 1800);
+}
+
+// Circuit board with moving signals
+const canvas = document.getElementById('circuit');
+const pen = canvas.getContext('2d');
+let traces = [], width = 0, height = 0;
+
+function build() {
+  const scale = devicePixelRatio || 1;
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  pen.setTransform(scale, 0, 0, scale, 0, 0);
+  // Each trace runs in from the right edge, bends once at 45 degrees, then ends at a node
+  traces = Array.from({ length: Math.floor(height / 34) }, (_, i) => {
+    const y = 18 + i * 34;
+    const bend = width * (0.84 + Math.random() * 0.1);
+    const rise = (i % 2 ? -1 : 1) * 14;
+    const end = width * (0.69 + Math.random() * 0.09);
+    return {
+      points: [[width, y], [bend, y], [bend - 14, y + rise], [end, y + rise]],
+      offset: Math.random(),
+      speed: 0.12 + Math.random() * 0.18
+    };
+  });
+}
+
+function pointAt(points, t) {
+  const lengths = points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[1] - points[i][1]));
+  let left = t * lengths.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < lengths.length; i++) {
+    if (left <= lengths[i]) {
+      const k = left / lengths[i];
+      return [points[i][0] + (points[i + 1][0] - points[i][0]) * k,
+              points[i][1] + (points[i + 1][1] - points[i][1]) * k];
+    }
+    left -= lengths[i];
+  }
+  return points[points.length - 1];
+}
+
+function draw(time) {
+  const accent = getComputedStyle(root).getPropertyValue('--accent').trim();
+  pen.clearRect(0, 0, width, height);
+  pen.strokeStyle = pen.fillStyle = pen.shadowColor = accent;
+  traces.forEach(({ points, offset, speed }) => {
+    pen.globalAlpha = 0.25;
+    pen.shadowBlur = 0;
+    pen.beginPath();
+    points.forEach(([x, y], i) => i ? pen.lineTo(x, y) : pen.moveTo(x, y));
+    pen.stroke();
+    const [ex, ey] = points[points.length - 1];
+    pen.beginPath();
+    pen.arc(ex, ey, 3, 0, Math.PI * 2);
+    pen.stroke();
+    const [x, y] = pointAt(points, (offset + time / 1000 * speed) % 1);
+    pen.globalAlpha = 0.9;
+    pen.shadowBlur = 12;
+    pen.beginPath();
+    pen.arc(x, y, 2.5, 0, Math.PI * 2);
+    pen.fill();
+  });
+  if (!still) requestAnimationFrame(draw);
+}
+
+new ResizeObserver(() => { build(); if (still) draw(0); }).observe(canvas);
+if (!still) requestAnimationFrame(draw);
+</script>
+</body>
+</html>
